@@ -11,21 +11,16 @@ Each feature on its own:
 
 ## Why it exists
 
-Born from real evidence in JetBrains Marketplace reviews of Bito AI Code
-Reviews (~864K downloads, freemium), not assumptions:
-
-- "Only 20 request per day for paid plan?" — rate-limited even on a plan
-  users already pay for.
-- "DO NOT SUBSCRIBE! There is nothing free here, then you cannot close
-  your account." — billing and cancellation friction.
-- "It keeps asking for verification... It keeps sending a code." —
-  broken auth flow blocking use entirely.
+Code review hints that depend on a cloud service come with an account, a
+rate limit and code leaving the machine. This plugin gives local,
+rule-based review hints for Java and Kotlin, so the common review comments
+are caught before a reviewer sees them: no account, no rate limit, no
+cloud call.
 
 ## Why built this way
 
-- **No account, ever.** The direct, structural fix for every complaint
-  above: there's nothing to subscribe to, rate-limit, or authenticate
-  against. Every check runs locally, against the code already open in
+- **No account, ever.** There's nothing to subscribe to, rate-limit, or
+  authenticate against. Every check runs locally, against the code already open in
   the editor.
 - **Reuses the exact architecture already proven in API Security
   Companion** (pure-Kotlin detection logic in `detect/`, fully separated
